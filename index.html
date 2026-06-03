@@ -1,0 +1,680 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>Date Invite</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Poppins', sans-serif;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffd6f5,
+            #ffc4ec,
+            #ffe6fb,
+            #f6d0ff,
+            #ffd8ef
+        );
+
+    background-size:400% 400%;
+    animation:bgMove 12s ease infinite;
+
+    position:relative;
+}
+
+/* Floating Glow Background */
+
+body::before,
+body::after{
+    content:"";
+    position:absolute;
+    width:600px;
+    height:600px;
+    border-radius:50%;
+    filter:blur(90px);
+    opacity:0.45;
+    z-index:0;
+}
+
+body::before{
+    background:#ffffff;
+    top:-150px;
+    left:-100px;
+    animation:float1 10s ease-in-out infinite;
+}
+
+body::after{
+    background:#ff9fe3;
+    bottom:-200px;
+    right:-100px;
+    animation:float2 14s ease-in-out infinite;
+}
+
+@keyframes bgMove{
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+}
+
+@keyframes float1{
+    0%,100%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(30px);
+    }
+}
+
+@keyframes float2{
+    0%,100%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-40px);
+    }
+}
+
+/* Main Card */
+
+.container{
+    position:relative;
+    z-index:5;
+
+    width:90%;
+    max-width:680px;
+
+    padding:55px 40px;
+
+    border-radius:35px;
+
+    background:rgba(255,255,255,0.18);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,0.35);
+
+    box-shadow:
+        0 10px 40px rgba(255,119,201,0.25),
+        inset 0 1px 1px rgba(255,255,255,0.35);
+
+    text-align:center;
+
+    animation:fadeIn 0.8s ease;
+}
+
+/* Titles */
+
+.main-title{
+    font-family:'Pacifico', cursive;
+
+    font-size:4rem;
+
+    line-height:1.2;
+
+    color:rgb(0, 0, 0);
+
+    text-shadow:
+        0 0 15px rgba(255,255,255,0.7),
+        0 0 30px rgba(255,185,239,0.7);
+
+    margin-bottom:40px;
+}
+
+.subtitle{
+    font-family:'Pacifico', cursive;
+
+    font-size:2.6rem;
+
+    color:rgb(0, 0, 0);
+
+    margin-bottom:10px;
+
+    text-shadow:
+        0 0 10px rgba(255,255,255,0.7);
+}
+
+/* Buttons */
+
+.buttons{
+    position:relative;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    height:90px;
+
+    gap:80px;
+}
+
+button{
+    border:none;
+
+    outline:none;
+
+    padding:16px 38px;
+
+    border-radius:999px;
+
+    font-size:1.05rem;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:0.25s ease;
+
+    font-family:'Poppins', sans-serif;
+}
+
+button:hover{
+    transform:translateY(-3px) scale(1.04);
+}
+
+.primary-btn{
+    background:white;
+
+    color:#ff4fa8;
+
+    box-shadow:
+        0 10px 25px rgba(255,255,255,0.4);
+}
+
+.secondary-btn{
+    position:relative;
+
+    background:linear-gradient(
+        135deg,
+        #ff87cb,
+        #ff66b7
+    );
+
+    color:white;
+}
+
+/* Inputs */
+
+.section{
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:22px;
+
+    animation:fadeIn 0.7s ease;
+}
+
+input,
+select{
+    width:290px;
+
+    padding:16px 20px;
+
+    border:none;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,0.75);
+
+    backdrop-filter:blur(10px);
+
+    font-size:1rem;
+
+    font-family:'Poppins', sans-serif;
+
+    text-align:center;
+
+    outline:none;
+
+    transition:0.25s ease;
+}
+
+input:focus,
+select:focus{
+    transform:scale(1.03);
+
+    background:white;
+
+    box-shadow:
+        0 0 15px rgba(255,255,255,0.6);
+}
+
+/* YEYYY */
+
+.success-message{
+    font-family:'Pacifico', cursive;
+
+    font-size:6rem;
+
+    color:rgb(0, 0, 0);
+
+    text-shadow:
+        0 0 20px rgba(255,255,255,0.8),
+        0 0 45px rgba(255,180,230,0.8);
+
+    animation:pop 0.6s ease;
+}
+
+/* Final Message */
+
+.final-message{
+    color:rgb(0, 0, 0);
+
+    font-size:1.45rem;
+
+    line-height:2;
+
+    font-weight:500;
+
+    text-shadow:
+        0 0 12px rgba(255,255,255,0.7);
+}
+
+/* Animations */
+
+@keyframes pop{
+
+    0%{
+        transform:scale(0.4);
+        opacity:0;
+    }
+
+    70%{
+        transform:scale(1.1);
+    }
+
+    100%{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Mobile */
+
+@media(max-width:600px){
+
+    .container{
+        padding:40px 25px;
+    }
+
+    .main-title{
+        font-size:2.8rem;
+    }
+
+    .subtitle{
+        font-size:2rem;
+    }
+
+    .success-message{
+        font-size:4rem;
+    }
+
+    .final-message{
+        font-size:1.2rem;
+    }
+
+    input,
+    select{
+        width:100%;
+    }
+
+    .buttons{
+        gap:60px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="container">
+
+    <div class="main-title">
+        Will you go out on a date with me?
+    </div>
+
+    <div class="buttons">
+
+        <button
+            class="primary-btn"
+            id="yesBtn"
+        >
+            Yes 💖
+        </button>
+
+        <button
+            class="secondary-btn"
+            id="noBtn"
+        >
+            No
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+const container =
+    document.getElementById("container");
+
+let selectedDate = "";
+let selectedTime = "";
+
+/* NO BUTTON DODGE */
+
+const noBtn =
+    document.getElementById("noBtn");
+
+const yesBtn =
+    document.getElementById("yesBtn");
+
+document.addEventListener("mousemove", (e) => {
+
+    if(!document.getElementById("noBtn")) return;
+
+    const noRect =
+        noBtn.getBoundingClientRect();
+
+    const yesRect =
+        yesBtn.getBoundingClientRect();
+
+    const offsetX =
+        e.clientX -
+        (noRect.left + noRect.width / 2);
+
+    const offsetY =
+        e.clientY -
+        (noRect.top + noRect.height / 2);
+
+    const distance =
+        Math.sqrt(
+            offsetX * offsetX +
+            offsetY * offsetY
+        );
+
+    /* DODGE */
+
+    if(distance < 100){
+
+        let moveX =
+            (offsetX / distance) * 70;
+
+        let moveY =
+            (offsetY / distance) * 70;
+
+        /* FUTURE POSITION */
+
+        const futureLeft =
+            noRect.left + moveX;
+
+        const futureRight =
+            noRect.right + moveX;
+
+        const futureTop =
+            noRect.top + moveY;
+
+        const futureBottom =
+            noRect.bottom + moveY;
+
+        /* OVERLAP CHECK */
+
+        const overlaps =
+            !(
+                futureRight < yesRect.left - 20 ||
+                futureLeft > yesRect.right + 20 ||
+                futureBottom < yesRect.top - 20 ||
+                futureTop > yesRect.bottom + 20
+            );
+
+        /* REVERSE IF OVERLAPPING */
+
+        if(overlaps){
+
+            moveX *= -1;
+            moveY *= -1;
+        }
+
+        noBtn.style.transform =
+            `translate(${moveX}px, ${moveY}px)`;
+
+    }
+    else{
+
+        noBtn.style.transform =
+            `translate(0px, 0px)`;
+    }
+
+});
+
+/* YES FLOW */
+
+document.getElementById("yesBtn")
+.addEventListener("click", () => {
+
+    /* YEYYY SCREEN */
+
+    container.innerHTML = `
+        <div class="success-message">
+            yeyyyyy 💖
+        </div>
+    `;
+
+    /* WAIT 2 SEC */
+
+    setTimeout(() => {
+
+        /* DATE PICKER */
+
+        container.innerHTML = `
+            <div class="section">
+
+                <div class="subtitle">
+                    Pick our date 💕
+                </div>
+
+                <input
+                    type="date"
+                    id="datePicker"
+                >
+
+                <input
+                    type="time"
+                    id="timePicker"
+                >
+
+                <button
+                    class="primary-btn"
+                    id="confirmBtn"
+                >
+                    Confirm 💖
+                </button>
+
+            </div>
+        `;
+
+        /* CONFIRM DATE */
+
+        document.getElementById("confirmBtn")
+        .addEventListener("click", () => {
+
+            selectedDate =
+                document.getElementById("datePicker").value;
+
+            selectedTime =
+                document.getElementById("timePicker").value;
+
+            /* FOOD TYPE */
+
+            container.innerHTML = `
+                <div class="section">
+
+                    <div class="subtitle">
+                        Choose the vibe ✨
+                    </div>
+
+                    <select id="foodType">
+
+                        <option value="Pizza Parlor">
+                            🍕 Pizza Parlor
+                        </option>
+
+                        <option value="Cafe">
+                            ☕ Cafe
+                        </option>
+
+                        <option value="Restaurant">
+                            🍽️ Restaurant
+                        </option>
+
+                        <option value="Cinema">
+                            🎬 Cinema
+                        </option>
+
+                        <option value="Ramen House">
+                            🍜 Ramen House
+                        </option>
+
+                    </select>
+
+                    <button
+                        class="primary-btn"
+                        id="finalBtn"
+                    >
+                        Finalize 💖
+                    </button>
+
+                </div>
+            `;
+
+            /* FINALIZE */
+
+            document.getElementById("finalBtn")
+            .addEventListener("click", () => {
+
+                const food =
+                    document.getElementById("foodType").value;
+
+                const finalMessage =
+`yeyyyy 💖
+
+the date is:
+${selectedDate}
+
+at
+${selectedTime}
+
+inside the
+${food}`;
+
+                /* FINAL SCREEN */
+
+                container.innerHTML = `
+                    <div class="section">
+
+                        <div class="success-message">
+                            yeyyyy 💖
+                        </div>
+
+                        <div class="final-message">
+
+                            the date is:<br>
+                            ${selectedDate}
+                            <br><br>
+
+                            at<br>
+                            ${selectedTime}
+                            <br><br>
+
+                            inside the<br>
+                            ${food}
+
+                        </div>
+
+                        <button
+                            class="primary-btn"
+                            id="copyBtn"
+                        >
+                            Copy Message 💌
+                        </button>
+
+                    </div>
+                `;
+
+                /* COPY BUTTON */
+
+                document.getElementById("copyBtn")
+                .addEventListener("click", async () => {
+
+                    await navigator.clipboard
+                    .writeText(finalMessage);
+
+                    const btn =
+                        document.getElementById("copyBtn");
+
+                    btn.innerHTML =
+                        "Copied 💖";
+
+                });
+
+            });
+
+        });
+
+    }, 2000);
+
+});
+
+</script>
+
+</body>
+</html>
+
